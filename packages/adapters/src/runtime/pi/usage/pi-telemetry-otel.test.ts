@@ -87,7 +87,7 @@ it("sends protobuf when the traces protocol asks for it, over the general protoc
     await exporter.shutdown();
     expect(contentTypes).toEqual(["application/x-protobuf"]);
   } finally {
-    await exporter.shutdown().catch(() => undefined);
+    await exporter.shutdown();
     server.closeAllConnections();
     await new Promise<void>((resolve, reject) =>
       server.close((error) => (error ? reject(error) : resolve())),
